@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corner Set</title>
+<link rel="icon" type="image/svg+xml" href="assets/launch/app-logo.svg">
+<script>if(new URLSearchParams(location.search).get('skipIntro')==='1')document.documentElement.dataset.skipIntro='true';</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="launch.css">
+<link rel="stylesheet" href="showcase.css">
+<link rel="preload" as="image" href="assets/launch/wall.png">
+<link rel="preload" as="image" href="assets/launch/stamp.png">
+</head>
+<body>
+<section id="welcome" aria-labelledby="welcome-title">
+ <div class="welcome-content"><h1 id="welcome-title">Welcome to Corner Set</h1>
+ <p class="welcome-description">Discover nearby street performances or start your own live set.</p>
+ <h2>Your Tasks</h2>
+ <section class="welcome-task"><h3><span class="context-role-icon"><img src="assets/context-audience.svg" alt=""></span>Task 01 — Audience</h3><p>Imagine you're near a live street performance. Find <strong>Johannes Kepler</strong>, check in to his performance, and explore the tipping options. You can send a tip if you'd like.</p></section>
+ <section class="welcome-task"><h3><span class="context-role-icon"><img src="assets/context-performer.svg" alt=""></span>Task 02 — Performer</h3><p>Set up a performance and reach the live countdown screen.</p></section>
+ <button id="start-prototype" class="showcase-primary">Start Prototype</button></div>
+</section>
+<div id="prototype-stage" hidden>
+<div class="device"><section class="launch-overlay" aria-label="Simulated phone launcher"></section><div class="island" aria-hidden="true"></div><main id="screen"></main><nav id="navigation" aria-label="Main navigation"></nav><div id="modal-overlay" hidden><dialog id="dialog" aria-modal="true" aria-labelledby="modal-title"></dialog></div></div>
+<aside class="prototype-controls" aria-label="Prototype controls"><button id="restart-prototype" class="showcase-primary">Restart Prototype</button><button id="replay-launch" class="showcase-secondary">Replay Launch Animation</button></aside>
+</div>
+<script src="app/state.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="showcase.js"></script>
+
+</body>
+</html>

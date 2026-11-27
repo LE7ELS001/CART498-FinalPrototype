@@ -1,0 +1,169 @@
+.launch-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    overflow: hidden;
+    background: #272727;
+    color: white;
+    container-type: size
+}
+
+[data-skip-intro] .launch-overlay {
+    display: none
+}
+
+.device:has(.launch-overlay) .island {
+    z-index: 26
+}
+
+.launch-home,
+.launch-splash {
+    position: absolute;
+    inset: 0
+}
+
+.launch-open {
+    position: absolute;
+    left: 3.234%;
+    top: 11.327%;
+    width: 19.403%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    font: 15px Inter, Arial, sans-serif;
+    cursor: pointer
+}
+
+.launch-tile {
+    width: 64px;
+    height: 64px;
+    background: #f4f4f4;
+    border-radius: 10px;
+    display: grid;
+    place-items: center
+}
+
+.launch-open .launch-tile {
+    transition: transform 80ms ease-out
+}
+
+.launch-open:active .launch-tile {
+    transform: scale(.95)
+}
+
+.launch-open:focus-visible {
+    outline: 2px solid #d8fa78;
+    outline-offset: 5px;
+    border-radius: 10px
+}
+
+.launch-open .launch-tile img {
+    width: 55px;
+    height: 28px
+}
+
+.launch-dock {
+    position: absolute;
+    left: 4.975%;
+    right: 5.473%;
+    bottom: 5.149%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none
+}
+
+.launch-phone {
+    width: 62.468px;
+    height: 62.468px;
+    transform: rotate(-45deg)
+}
+
+.launch-splash {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #272727;
+    cursor: pointer;
+    overflow: hidden
+}
+
+.launch-splash:focus-visible {
+    outline: 3px solid #d8fa78;
+    outline-offset: -3px
+}
+
+.launch-wall {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none
+}
+
+.launch-stamp {
+    position: absolute;
+    left: 49.953%;
+    top: 48.357%;
+    width: 92.786%;
+    height: auto;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    pointer-events: none
+}
+
+.launch-splash.is-playing .launch-stamp {
+    animation: launch-impact 850ms cubic-bezier(.16, 1, .3, 1) 100ms both;
+    will-change: transform, opacity
+}
+
+.launch-splash.is-playing {
+    animation: launch-exit 200ms ease 1500ms both
+}
+
+@keyframes launch-impact {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.35)
+    }
+
+    20% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1)
+    }
+}
+
+@keyframes launch-exit {
+    from {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+.launch-overlay [hidden] {
+    display: none !important
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .launch-open .launch-tile {
+        transition: none
+    }
+
+    .launch-splash.is-playing,
+    .launch-splash.is-playing .launch-stamp {
+        animation: none
+    }
+}

@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40.1" height="24.6" viewBox="0 0 40.1 24.6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 147">
+<rect id="Rectangle 57" x="0.0999999" y="0.0999999" width="40" height="24" rx="12" fill="#BD9AF9"/>
+<g id="Knob" transform="translate(16 0)" filter="url(#filter0_d_0_4)">
+<path d="M23.1 12.1C23.1 18.1751 18.1751 23.1 12.1 23.1C6.02487 23.1 1.1 18.1751 1.1 12.1C1.1 6.02487 6.02487 1.1 12.1 1.1C18.1751 1.1 23.1 6.02487 23.1 12.1Z" fill="#F5F5F5"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="-4.47035e-08" y="-4.47035e-08" width="24.6" height="24.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.2" dy="0.2"/>
+<feGaussianBlur stdDeviation="0.65"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+</defs>
+</svg>

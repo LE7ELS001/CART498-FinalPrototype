@@ -1,0 +1,2 @@
+'use strict';
+window.CornerSet = {navigation:{performer:[{page:'home',label:'Home',icon:'home.svg',folder:'performer-home'},{page:'browse',label:'Browse',icon:'browse.svg',folder:'performer-home'},{page:'profile',label:'Profile',icon:'profile.svg',folder:'performer-home'}],audience:[{page:'discover',label:'Discover',icon:'discover.svg'},{page:'browse',label:'Browse',icon:'browse.svg'},{page:'favorite',label:'Favorite',icon:'favorite.svg'},{page:'profile',label:'Profile',icon:'profile.svg'}]}};
