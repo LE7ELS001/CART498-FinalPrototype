@@ -1,0 +1,10 @@
+# Third-party materials
+
+- **Maps:** © OpenStreetMap contributors, data under the Open Database License: https://www.openstreetmap.org/copyright. The included custom Day/Night map renders use OpenFreeMap (https://openfreemap.org/) and OpenMapTiles (https://openmaptiles.org/). They are local images with simulated camera/marker behavior, not an online navigation service. Existing on-screen attribution is preserved.
+- **Anton:** Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git). SIL Open Font License 1.1; see licenses/Anton-OFL.txt.
+- **Arimo:** The bundled fonts retain their embedded “Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo)” notice. SIL Open Font License 1.1; licenses/Arimo-OFL.txt includes the current upstream notice and complete license. Font binaries are unchanged.
+- **Streamline Freehand icons:** Streamline / Webalys, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Source collection: https://github.com/webalys-hq/streamline-vectors. The Figma-supplied hand-drawn instrument icons include project color accents and warm-outline Night variants. Attribution source metadata: https://github.com/iconify/icon-sets/blob/master/json/streamline-freehand.json.
+- **Boxicons role icons:** Copyright (c) 2015–2021 Aniket Suvarna; MIT license in licenses/Boxicons-MIT.txt. Original project: https://github.com/atisawd/boxicons. Supplied through the project's Figma icon assets.
+- **Project imagery and remaining artwork:** reused unchanged from the supplied Corner Set project/Figma assets, including performer/location photographs and graffiti compositions. This package does not assert a new license or transfer ownership of those materials. Original photo-source license records were not present in the supplied project; verify those records for uses beyond the course showcase.
+
+No third-party JavaScript libraries or runtime CDNs are bundled. This file does not license the Corner Set project as a whole.

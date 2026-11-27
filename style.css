@@ -806,3 +806,5 @@ dialog.filter-sheet::backdrop{background:#17111b28}
 
 .instrument-page .filter-settings{margin-left:0}
 .instrument-page .chips{padding-right:0}
+
+.location-card.interactive-card .location-detail-link{position:relative;z-index:2}

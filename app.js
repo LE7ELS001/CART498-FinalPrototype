@@ -548,12 +548,12 @@ function facilityItems(item) {
 function locationCard(item,inList=false) {
   const cover = areaPhoto(item,'cover');
   const chosen = selected===item.id;
-  const title = inList?button(item.name,'location:'+item.id,'location-select','tabindex="-1"'):item.name;
+  const title = inList?button(item.name,'select-location:'+item.id,'location-select','tabindex="-1"'):item.name;
   const state = inList?' data-selected="'+chosen+'"':'';
-  return '<article class="location-card interactive-card'+(item.restricted?' restricted-card':'')+'"'+state+'>'+button('','location:'+item.id,'card-primary-action','aria-label="View '+item.name+' details"')+'<div class="location-photo">'+cover+
+  return '<article class="location-card interactive-card'+(item.restricted?' restricted-card':'')+'"'+state+'>'+button('',(inList?'select-location:':'location:')+item.id,'card-primary-action','aria-label="'+(inList?'Select ':'View ')+item.name+(inList?'':' details')+'"')+'<div class="location-photo">'+cover+
     '<span class="remaining traffic-badge" data-level="'+item.traffic.toLowerCase()+'">'+item.traffic+' Traffic</span></div><h3>'+title+'</h3>'+
     '<p class="location-meta">'+facilityItems(item)+'<span>'+ui('active-location')+' '+distance(item.distance)+'</span></p>'+
-    button('More Details '+ui('location-chevron'),'location:'+item.id,'location-detail-link','tabindex="-1"')+
+    button('More Details '+ui('location-chevron'),'location:'+item.id,'location-detail-link')+
     (chosen?button('Use This Area','setup:'+item.id,'lime wide',item.restricted?'disabled':''):'')+'</article>';
 }
 
@@ -724,7 +724,7 @@ function setup() {
     '<div class="durations">'+[30,45,60].map(minutes=>button('<strong>'+minutes+'</strong> '+'<span class="duration-indicator" aria-hidden="true"></span>'+'<small>minutes</small>','duration:'+minutes,draft.minutes===minutes?'on':'','aria-pressed="'+(draft.minutes===minutes)+'"')).join('')+'</div>'+
     button(([30,45,60].includes(draft.minutes)?'Custom Duration':'Custom Duration · '+draft.minutes+' minutes')+' '+ui('chip-chevron'),'custom-duration','custom-duration')+
     '<div class="times"><span>Starts: '+clock(start)+'</span><span>Ends: '+clock(start+draft.minutes*60000)+'</span></div></section>'+
-    '<section><div class="section-heading"><div><h2>Audience Preview</h2><small>what the audience will see about you</small></div>'+button(ui('edit')+' Edit','soon','chip setup-edit')+'</div>'+
+    '<section><div class="section-heading"><div><h2>Audience Preview</h2><small>what the audience will see about you</small></div>'+button(ui('edit')+' Edit','audience-preview','chip setup-edit')+'</div>'+
     '<article class="show-card setup-preview"><div class="show-image">'+photo(shows[0])+img(performerIconPath('guitar-avatar',night),'avatar')+'</div><strong>'+shows[0].name+'</strong>'+
     '<div>Perform Time: '+clock(start)+' - '+clock(start+draft.minutes*60000)+' · '+day(start)+'</div><div class="show-actions">'+icon('guitar')+' Guitar <span class="preview"><span class="preview-content">'+
     ui('play')+' <span>'+shows[0].track+' <small>15s</small></span></span></span></div></article></section>'+
@@ -1105,9 +1105,12 @@ function action(command) {
     }
     case 'marker': mapSelection(value); return;
     case 'select-location': {
+      if(role!=='performer'||page!=='browse'||view!=='list'||!matching().some(item=>item.id===value)) return;
       selected=value;
       const list=screen.querySelector('.browse-list .cards');
+      const scrollTop=list.scrollTop;
       list.innerHTML=locationCards(matching());
+      list.scrollTop=scrollTop;
       list.querySelector('.location-card[data-selected="true"] .location-select')?.focus({preventScroll:true});
       return;
     }
@@ -1146,6 +1149,9 @@ function action(command) {
       customTip=false;
       render({preserve:true});
       modal('Tip Confirmed','<p>Thanks for supporting '+show.name+'!</p>');
+      return;
+    case 'audience-preview':
+      if(role==='performer'&&page==='setup'&&draft) modal('Edit Audience Card','<p>This button would let you edit the information shown on your audience-facing card. You can already see a preview of the card below.</p>');
       return;
     case 'place': topLevel('browse','forward'); return;
     case 'location':
