@@ -648,7 +648,7 @@ function ticket() {
     stat('Tips','tips',money((show.id==='your-set'?4850:2300)+(tips[show.id]||0)).replace(/\.00$/,''))+'</div>'+
     '<h2 class="tip-heading">'+img('ticket-cash.svg','ticket-icon')+' Tip Performer</h2><div class="tip-options">'+tipChips+
     button('Custom','custom-tip','chip'+(customTip?' on':''),'aria-pressed="'+customTip+'"')+'</div>'+
-    '<p class="selected-tip">'+(ticketTip?'Selected tip: '+money(ticketTip).replace(/\.00$/,'')+' CAD':'')+'</p>'+img('refine/stamp.svg','ticket-stamp')+'</div>'+
+    '<p class="selected-tip">'+(ticketTip?'Selected tip: '+money(ticketTip).replace(/\.00$/,'')+' CAD':'')+'</p>'+img('refine/tipping-stamp.svg','ticket-stamp')+'</div>'+
     '<footer>'+img('ticket-perforation.svg','ticket-perforation')+
     button(confirmArt+'Confirm','confirm-tip','lime wide',ticketTip?'':'disabled')+'</footer><svg class="ticket-outline" aria-hidden="true"><path /></svg></div>';
 }
@@ -773,7 +773,7 @@ function receiptView() {
     '<div>'+ui('refine/receipt-duration')+'<strong>'+duration+'</strong><span>Performance Duration</span></div></div>'+
     '<dl class="receipt-summary"><div><dt>Peak Audience</dt><dd>'+receipt.peak+'</dd></div>'+
     '<div><dt>Start Time</dt><dd>'+clock(receipt.starts)+'</dd></div><div><dt>End Time</dt><dd>'+clock(receipt.ends)+'</dd></div></dl>'+
-    img('refine/stamp.svg','receipt-stamp')+'<h2>THANK YOU</h2>'+img('refine/barcode.svg','receipt-barcode')+'</div>'+
+    img('refine/stamp.svg','receipt-stamp-reservation')+img('refine/stamp.svg','receipt-stamp')+'<h2>THANK YOU</h2>'+img('refine/barcode.svg','receipt-barcode')+'</div>'+
     '<footer>'+button('Return','receipt-return','lime wide')+'</footer><svg class="receipt-outline" aria-hidden="true"><path /></svg></div></div>';
 }
 

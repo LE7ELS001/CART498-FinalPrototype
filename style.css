@@ -808,3 +808,10 @@ dialog.filter-sheet::backdrop{background:#17111b28}
 .instrument-page .chips{padding-right:0}
 
 .location-card.interactive-card .location-detail-link{position:relative;z-index:2}
+
+/* Exact Figma 1187:955 export; rotation and both rounded outlines are in the SVG. */
+.ticket .ticket-stamp{position:absolute;right:6.37674px;bottom:calc(var(--footer-height) + 7.93207px);box-sizing:border-box;width:189px;height:97px;max-width:none;aspect-ratio:auto;margin:0;padding:0;border:0;border-radius:0;transform:none}
+
+/* Performer receipts only: retain the original flow space, palette and double stroke. */
+.receipt-page .receipt-stamp-reservation{display:block;width:80%;height:auto;margin:0 0 48px auto;border:4px solid transparent;padding:4px;visibility:hidden;pointer-events:none}
+.receipt-page .receipt-stamp{position:absolute;left:calc(100% - 264px);top:433.58545px;box-sizing:border-box;width:245.98605px;height:55.34686px;max-width:none;margin:0;padding:8.22124px 7.06952px;border-radius:3px;object-fit:contain;transform-origin:0 0;transform:rotate(-21.60800062deg)}
