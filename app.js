@@ -99,11 +99,6 @@ function updatePreviews() {
   for (const control of screen.querySelectorAll('[data-preview]')) {
     const {status,elapsed} = player.state(control.dataset.preview);
     const active = status==='playing'||status==='paused';
-    if (control.classList.contains('ticket-wave')) {
-      control.setAttribute('aria-label',status==='playing'?'Pause song preview':status==='paused'?'Resume song preview':'Play song preview');
-      control.setAttribute('aria-pressed',String(status==='playing'));
-      continue;
-    }
     if (control.dataset.status!==status) {
       control.dataset.status=status;
       control.setAttribute('aria-disabled',String(status==='connecting'));
@@ -639,8 +634,7 @@ function ticket() {
   }).join('');
   const cover = photo(show,'ticket');
   const stat = (label,art,value) => '<div><span>'+ui(art)+' '+label+'</span><strong>'+value+'</strong></div>';
-  const wave = button(img('wave.svg','ticket-icon'),'preview:'+show.id,'ticket-wave',
-    'data-preview="'+show.id+'" aria-label="Play song preview"');
+  const wave = '<span class="ticket-wave" aria-hidden="true">'+img('wave.svg','ticket-icon')+'</span>';
   const confirmArt = '<span class="confirm-art"><span class="confirm-hand-layout">'+img('confirm-hand.svg','ticket-icon confirm-hand')+'</span>'+img('confirm-coin.svg','confirm-coin')+'</span>';
   return '<div class="ticket"><header class="ticket-cover" data-performer="'+streetArt[show.id]+'">'+cover+'<div>'+back()+'<h1>'+show.name+'</h1>'+heart(show,true)+'</div></header>'+
     '<div class="ticket-body"><div class="now">'+img('ticket-vinyl.svg','ticket-icon')+'<div><h2>Now Playing</h2><span>'+show.track+'</span></div>'+wave+'</div>'+
@@ -725,7 +719,7 @@ function setup() {
     button(([30,45,60].includes(draft.minutes)?'Custom Duration':'Custom Duration · '+draft.minutes+' minutes')+' '+ui('chip-chevron'),'custom-duration','custom-duration')+
     '<div class="times"><span>Starts: '+clock(start)+'</span><span>Ends: '+clock(start+draft.minutes*60000)+'</span></div></section>'+
     '<section><div class="section-heading"><div><h2>Audience Preview</h2><small>what the audience will see about you</small></div>'+button(ui('edit')+' Edit','audience-preview','chip setup-edit')+'</div>'+
-    '<article class="show-card setup-preview"><div class="show-image">'+photo(shows[0])+img(performerIconPath('guitar-avatar',night),'avatar')+'</div><strong>'+shows[0].name+'</strong>'+
+    '<article class="show-card setup-preview interactive-card" role="button" tabindex="0" data-action="audience-preview" aria-label="Edit Audience Card"><div class="show-image">'+photo(shows[0])+img(performerIconPath('guitar-avatar',night),'avatar')+'</div><strong>'+shows[0].name+'</strong>'+
     '<div>Perform Time: '+clock(start)+' - '+clock(start+draft.minutes*60000)+' · '+day(start)+'</div><div class="show-actions">'+icon('guitar')+' Guitar <span class="preview"><span class="preview-content">'+
     ui('play')+' <span>'+shows[0].track+' <small>15s</small></span></span></span></div></article></section>'+
     '<footer class="setup-actions">'+(draft.id?button('Cancel','cancel-set','muted'):'')+
@@ -1266,6 +1260,10 @@ enableDragScroll(screen);
 
 document.addEventListener('keydown',event=>{
   if (event.key==='Escape' && roleExpanded && !dialog.open) setRoleExpanded(false,true);
+  if ((event.key==='Enter'||event.key===' ') && event.target.matches('.setup-preview[data-action="audience-preview"]')) {
+    event.preventDefault();
+    action('audience-preview');
+  }
 });
 document.addEventListener('click',event=>{
   if (roleExpanded && !event.target.closest('#role-selector, [data-action="role"]')) setRoleExpanded(false);
